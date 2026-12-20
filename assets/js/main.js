@@ -213,6 +213,15 @@
     }
   }
 
+  /* ---------- Retour tout en haut (l'en-tête est fixe, l'ancre seule ne défile pas) ---------- */
+  document.querySelectorAll('a[href="#top"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+      if (history.replaceState) history.replaceState(null, '', location.pathname);
+    });
+  });
+
   /* ---------- Année ---------- */
   document.getElementById('year').textContent = new Date().getFullYear();
 
